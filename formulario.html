@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Paciente</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Formulário de Cadastro de Paciente</h2>
+
+<form id="cadastroForm">
+    <label for="cns">CNS:</label>
+    <input type="text" id="cns" name="cns" required><br>
+
+    <label for="cpf">CPF:</label>
+    <input type="text" id="cpf" name="cpf" required><br>
+
+    <label for="nome">Nome Completo:</label>
+    <input type="text" id="nome" name="nome" required><br>
+
+    <label for="data_nascimento">Data de Nascimento:</label>
+    <input type="date" id="data_nascimento" name="data_nascimento" required><br>
+
+    <label for="comorbidades">Comorbidades (Caso haja):</label><br>
+    <textarea id="comorbidades" name="comorbidades" rows="4" cols="50"></textarea><br>
+
+    <style>
+    .horario-box {
+        border: 2px solid #ccc;
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 5px;
+        background-color: #fff;
+    }
+
+    .horario-box legend {
+        font-weight: bold;
+        color: #333;
+        padding: 0 10px;
+    }
+
+    .horario-box label {
+        margin-right: 20px;
+        font-size: 16px;
+    }
+
+    .radio-group {
+        display: flex;
+        gap: 20px;
+        padding-top: 10px;
+    }
+</style>
+
+<!-- ...outros campos do formulário... -->
+
+<fieldset class="horario-box">
+    <legend>Pretensão de Horário:</legend>
+    <div class="radio-group">
+        <label>
+            <input type="radio" id="manha" name="horario" value="Manhã" required>
+            Manhã
+        </label>
+        <label>
+            <input type="radio" id="tarde" name="horario" value="Tarde" required>
+            Tarde
+        </label>
+    </div>
+</fieldset>
+
+
+    <label for="endereco">Endereço:</label><br>
+    Rua: <input type="text" name="rua" required><br>
+    Número: <input type="text" name="numero" required><br>
+    CEP: <input type="text" name="cep" required><br><br>
+
+    <button type="submit">Cadastrar</button>
+</form>
+
+<script>
+    // Função para armazenar os dados no LocalStorage
+    document.getElementById("cadastroForm").addEventListener("submit", function(event) {
+        event.preventDefault(); // Evita o envio do formulário e recarregamento da página
+
+        // Obtendo os valores dos campos do formulário
+        const cns = document.getElementById("cns").value;
+        const cpf = document.getElementById("cpf").value;
+        const nome = document.getElementById("nome").value;
+        const data_nascimento = document.getElementById("data_nascimento").value;
+        const comorbidades = document.getElementById("comorbidades").value;
+        const horario = document.querySelector('input[name="horario"]:checked') ? document.querySelector('input[name="horario"]:checked').value : '';
+        const rua = document.querySelector('input[name="rua"]').value;
+        const numero = document.querySelector('input[name="numero"]').value;
+        const cep = document.querySelector('input[name="cep"]').value;
+
+        // Criando um objeto com os dados do formulário
+        const pacienteData = {
+            cns,
+            cpf,
+            nome,
+            data_nascimento,
+            comorbidades,
+            horario,
+            endereco: {
+                rua,
+                numero,
+                cep
+            }
+        };
+
+        // Armazenando os dados no LocalStorage
+        let pacientes = JSON.parse(localStorage.getItem('pacientes')) || [];
+        pacientes.push(pacienteData);
+        localStorage.setItem('pacientes', JSON.stringify(pacientes));
+
+        // Exibindo uma mensagem de sucesso
+        alert("Cadastro realizado com sucesso!");
+
+        // Limpando o formulário
+        document.getElementById("cadastroForm").reset();
+    });
+</script>
+
+</body>
+</html>
